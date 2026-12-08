@@ -52,6 +52,7 @@ if [ -d /app ]; then
   # cannot make the other mount's assertions pass
   for mount in data/buildkite data-v2/buildkite; do
     (
+      unset TESTDATA_1 TESTDATA_2
       export BUILDKITE_PLUGIN_VAULT_SECRETS_PATH="${mount}"
       echo "--- hydrate environment from ${mount}"
       hydrate
