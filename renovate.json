@@ -3,5 +3,31 @@
   "extends": [
     "config:base",
     ":disableDependencyDashboard"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update the hashicorp/vault versions used by the integration tests",
+      "managerFilePatterns": [
+        "/^docker-compose-integration\\.yml$/",
+        "/^integration-env$/",
+        "/^\\.buildkite/pipeline\\.yml$/"
+      ],
+      "matchStrings": [
+        "hashicorp/vault:\\$\\{SVC_VAULT_VERSION:-(?<currentValue>[^}]+)\\}",
+        "_VAULT_VERSION=(?<currentValue>\\S+)",
+        "# renovate: hashicorp/vault\\s+- \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "hashicorp/vault",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the Vault 1.x integration test leg on 1.x",
+      "matchPackageNames": ["hashicorp/vault"],
+      "matchCurrentVersion": "/^1\\./",
+      "allowedVersions": "/^1\\./"
+    }
   ]
 }
