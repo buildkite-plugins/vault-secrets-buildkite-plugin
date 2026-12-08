@@ -48,12 +48,19 @@ configEnv
 if [ -d /app ]; then
   echo "--- setup test data"
   setupTestData
-  echo "--- hydrate environment"
-  hydrate
-  echo "--- assert Env"
-  assertEnv
-  echo "--- assert SSH Keys loaded"
-  assertSSH
+  # Run each KV version in a subshell so secrets loaded from one mount
+  # cannot make the other mount's assertions pass
+  for mount in data/buildkite data-v2/buildkite; do
+    (
+      export BUILDKITE_PLUGIN_VAULT_SECRETS_PATH="${mount}"
+      echo "--- hydrate environment from ${mount}"
+      hydrate
+      echo "--- assert Env from ${mount}"
+      assertEnv
+      echo "--- assert SSH Keys loaded from ${mount}"
+      assertSSH
+    )
+  done
   echo "--- All tests passed"
 else
   echo "--- not in test container"
