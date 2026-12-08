@@ -1,9 +1,9 @@
 version: '2.3'
 services:
   vault-svc:
-    image: "hashicorp/vault:${SVC_VAULT_VERSION:-1.21.4}"
+    image: "hashicorp/vault:${SVC_VAULT_VERSION:-2.2.2}"
     healthcheck:
-      test: wget http://127.0.0.1:8200/v1/sys/health > /dev/null 2>&1
+      test: wget -q -O /dev/null http://127.0.0.1:8200/v1/sys/health
       interval: 2s
       timeout: 10s
       retries: 5
