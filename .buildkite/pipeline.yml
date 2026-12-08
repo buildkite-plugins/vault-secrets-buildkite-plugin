@@ -21,8 +21,15 @@ steps:
     plugins:
       - plugin-tester#v2.0.0: ~
 
-  - label: ":vault: :test_tube: Integration Tests"
+  - label: ":vault: :test_tube: Integration Tests (Vault server {{matrix}})"
     command: .buildkite/steps/test_integration.sh
+    env:
+      SVC_VAULT_VERSION: "{{matrix}}"
+    matrix:
+      # renovate: hashicorp/vault
+      - "1.21.4"
+      # renovate: hashicorp/vault
+      - "2.2.2"
     plugins:
       docker-compose#v5.18.0:
         config:
