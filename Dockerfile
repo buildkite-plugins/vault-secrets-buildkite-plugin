@@ -5,4 +5,4 @@ FROM hashicorp/vault:2.2.3
 # Install openssh so that we can run sshkey intgeration tests
 # The vault 2.x image runs as the non-root vault user, and apk needs root
 USER root
-RUN apk add --no-cache bash=5.3.9-r1 openssh=10.3_p1-r2
+RUN apk add --no-cache bash=5.3.9-r2 openssh=10.6_p2-r0
