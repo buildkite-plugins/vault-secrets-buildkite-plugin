@@ -31,7 +31,7 @@ steps:
       # renovate: hashicorp/vault
       - "2.2.2"
     plugins:
-      docker-compose#v5.18.0:
+      docker-compose#v5.19.0:
         config:
           - docker-compose-integration.yml
         run: vault-tester
